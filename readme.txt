@@ -6,6 +6,6 @@ Analyse univariée:
 
 Analyse bivariée
 
-Analyse multivariée
+Analyse multivariée(ACP)
 
-ACP
+Clustering
