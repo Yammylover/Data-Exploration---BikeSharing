@@ -4,8 +4,6 @@ Préparations:
 -nettoyer le jeu de données pour utiliser max 300 observations et enlever les variables pas pertinentes
 Analyse univariée:
 
-Analyse bivariée
+Analyse bivariée et clustering
 
 Analyse multivariée(ACP)
-
-Clustering
