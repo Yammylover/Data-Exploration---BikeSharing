@@ -42,9 +42,3 @@ levels(dataset$yr)=c("2011","2012")
 levels(dataset$season)=c(1,2,3,4)#1:Hiver,2:Printemps,3:Été,4:Automne
 dataset$season=as.factor(dataset$season)
 levels(dataset$season)=c("Hiver","Printemps","Été","Automne")
-
-#A faire:
-#Définir les niveaux des var qualitatives///
-#Renommer les niveaux des var qualitatives///
-#Recalculer les var quantitaives///
-
