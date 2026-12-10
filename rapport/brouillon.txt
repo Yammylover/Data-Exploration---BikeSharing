@@ -1,0 +1,2 @@
+On a zéro jour de précipitations lourdes, parce que aucune n'a durée assez longtemps pour être la météo définissante de la journée. En analysant hour.csv, par contre, on en trouve 3, soit 3 heures de précipitations lourdes en 2 ans (ce qui est très peu)
+Similairement, la raison pour laquelle on a pas les maximum prévus de 50 et etc pour atemp, temp, windspeed et hum est parce que les valeurs de day.csv sont probablement calculées à partir de celles de hour.csv. Le maximum utilisé est pourtant issu de hour.csv.
