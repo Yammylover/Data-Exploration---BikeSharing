@@ -134,11 +134,22 @@ h=hist(Dataset$hum,plot=FALSE) # calcule l'histogramme sans le tracer
 
 couleurs=rgb(1,1-h$counts/max(h$counts),1-h$counts/max(h$counts)) # uon calcule les barres pour definir la couleur de chacune
 
+
 hist(Dataset$hum,main='histogramme de la variable hum',xlab='hum',ylab='freq',col=couleurs)
 boxplot(Dataset$hum,main='Box Plot',ylab='hum',col='pink')
 points(mean(Dataset$hum),col='blue',cex=0.5)
 
 # ! On a une humidité à 0 donc on refait l'histo et box plot sans elle
+
+Dataset_clean = subset(Dataset, hum > 0)
+
+h = hist(Dataset_clean$hum, plot = FALSE)
+couleurs = rgb(1, 1 - h$counts / max(h$counts), 1 - h$counts / max(h$counts))
+
+hist(Dataset_clean$hum, main = "Histogramme de la variable hum (sans hum = 0)", xlab = "hum", ylab = "freq", col = couleurs)
+
+boxplot(Dataset_clean$hum, main = "Box Plot (sans hum = 0)", ylab = "hum", col = "pink")
+points(mean(Dataset_clean$hum), col = "blue", cex = 0.5)
 
 
 #windspeed
