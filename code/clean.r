@@ -7,7 +7,7 @@ dataset=base[,-15]
 #atemp / température ressentie, ramenée à son ordre de grandeur originel
 dataset$atemp=dataset$atemp*50
 #temp / température effective, idem
-dataset$temp=dataset$atemp*41
+dataset$temp=dataset$temp*41
 #hum / humidité, idem
 dataset$hum=dataset$hum*100
 #windspeed / vitesse du vent, idem
