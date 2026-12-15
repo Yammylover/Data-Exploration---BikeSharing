@@ -91,3 +91,8 @@ En observant les composantes, on voit que l'on atteint pas 70% de contribution �
 On va essayer de restreindre un peu le jeu de données, et de le diviser en deux: les jours travaillés, les jours pas travaillés.
 On obtient une corrélation généralement plus fortes des températures et utilisateurs avec la première composante.
 On confirme que l'humidité n'a qu'une faible relation avec le nombre d'utilisateurs, et de même pour la vitesse du vent.
+
+On peut "purger" le jeu de données en compilant les variables températures en une seule, qu'on appellera température estimée
+et les variables comptant le nombre d'utilisateurs en une seule, qu'on appelera compte utilisateur.
+
+Il faut que je publie les résultats, mais les résultats sont grosso modo les mêmes. On a une corrélation légèrement plus alignée, mais c'est tout.
