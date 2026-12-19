@@ -1,0 +1,29 @@
+Univariée :
+
+Quantitative : moyenne, médianne, variance, quantiles/quartiles, comparaisons de moyenne et médiane (étalée, rapprochée → variance)
+
+Qualitatives : ?
+
+Bivariée :
+
+Quant-quant : covariance, coeff de corrélation, droite de régression (modèle linéaire), résidus (standarisation → compris entre -2 et 2, alors modèle viable)
+Supprimer les valeurs aberrantes si le modèle n’est pas viable
+Pourcentage de variabilité :%variance expliqué par le modèle
+On peut essayer de prédire des valeurs, et comparer avec les données du dataset
+
+Quant-quali :
+Calculer les moyennes pondérées et efficientes
+Calculer les variances internes et externes → calculer la variance expliquée et la vriance résiduelle
+
+Quali-quali :
+Tableau de fréquence (on a déjà fait)
+Khi-2 pour déterminer si les variables son indépendantes (seuil, etc, revoir cours et td)
+
+ACP :
+Déterminer quelles variables sont correlées avec le cercle de corrélation → calculer et comparer avec le coef de corrélation
+70 % d’inertie , alors l’acp est acceptable
+Former des groupes de couleurs sur les nuages de points en f° des valeurs de var qualitatives
+
+Clustering :
+Réutilisation de l’acp avec comme var. Qualitatives le cluster d’appartenance : permet de représenter visuellement les clusters sur le cercle de corrélation
+
