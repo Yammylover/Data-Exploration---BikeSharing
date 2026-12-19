@@ -140,7 +140,7 @@ dataset2=dataset2[,-10]
 dataset2[,12]=(dataset2[,12]+dataset2[,13])
 dataset2=dataset2[,-13]
 #on a la colonne 9, qui correspond à la moyenne des temp, et la colonne 12, qui est la somme des users
-#renommer une colonne?
+
 colnames(dataset2)=c("dteday","season","yr","mnth","holiday","weekday","workingday","weathersit","Est. Temp","hum","windspeed","user count")
 #ACP:
 limit=12
@@ -156,3 +156,55 @@ barplot(ACP2$eig[,2],main="Pourcentage de variance par axe (acp de base)",col=ra
 #Affichage des coordonnées et contribution en arrondi
 round(ACP$var$cos,2)
 round(ACP$var$contrib,2)
+
+#Graphes supplémentaires
+barplot(ACP$var$contrib[,1],main="Pourcentage de contribution à la composante 1",col=rainbow(1))
+barplot(WK.ACP$var$contrib[,1],main="Pourcentage de contribution à la composante 1",col=rainbow(1))
+barplot(NWK.ACP$var$contrib[,1],main="Pourcentage de contribution à la composante 1",col=rainbow(1))
+
+
+
+
+
+
+
+########Nouveau graphe avec couleurs associées à la catégorie des individus
+
+#Mois
+#initialisation :
+#la variable qui va servir pour la couleur est mise dans variable -> il suffit de lui donner comme valeur la colonne
+variable=dataset$mnth
+
+factors=as.factor(variable)
+nbr.values=length(levels(factors))
+my_colors <- rainbow(nbr.values)
+
+
+#création du nuage de points utilisant les coordonnées selon les 2 premières composantes de l'acp
+#les couleurs sont attribuées en fonction des valeurs du facteur décidé
+plot(main="Coordonnées des individus selon les 2 premières composantes",ACP$ind$coord[,2],ACP$ind$coord[,3],col = my_colors[factors],pch = 19,xlab="Composante1",ylab="Composante2")
+#ajout des couleurs en fonctions 
+legend("topleft", legend = levels(factors), col = my_colors, pch = 19)
+
+#Saison
+variable=dataset$season
+
+factors=as.factor(variable)
+nbr.values=length(levels(factors))
+my_colors <- rainbow(nbr.values)
+
+plot(main="Coordonnées des individus selon les 2 premières composantes",ACP$ind$coord[,2],ACP$ind$coord[,3],col = my_colors[factors],pch = 19,xlab="Composante1",ylab="Composante2")
+
+legend("topleft", legend = levels(factors), col = my_colors, pch = 19)
+
+#Année
+variable=dataset$yr
+
+factors=as.factor(variable)
+nbr.values=length(levels(factors))
+my_colors <- rainbow(nbr.values)
+
+plot(main="Coordonnées des individus selon les 2 premières composantes",ACP$ind$coord[,2],ACP$ind$coord[,3],col = my_colors[factors],pch = 19,xlab="Composante1",ylab="Composante2")
+
+legend("topleft", legend = levels(factors), col = my_colors, pch = 19)
+
