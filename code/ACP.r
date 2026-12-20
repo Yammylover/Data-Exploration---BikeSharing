@@ -132,28 +132,6 @@ A12.ACP<-PCA(A12.scaled[,9:limit],ncp=3,graph=T,axes=c(1,2,3))
 A12.ACP$eig
 barplot(A12.ACP$eig[,2],main="Pourcentage de variance par axe (ACP 2012)",col=rainbow(1))
 
-#ACP:
-limit=12
-pairs(dataset2[,9:limit])
-#Centrée et réduite
-scaled2=dataset2
-scaled2[,9:limit]<-scale(scaled2[,9:limit])
-#Création de l'acp, graphe
-ACP2<-PCA(scaled2[,9:limit],ncp=3,graph=T,axes=c(1,2,3))
-ACP2$eig
-barplot(ACP2$eig[,2],main="Pourcentage de variance par axe (acp de base)",col=rainbow(100))
-
-#Affichage des coordonnées et contribution en arrondi
-round(ACP$var$cos,2)
-round(ACP$var$contrib,2)
-
-#Graphes supplémentaires
-barplot(ACP$var$contrib[,1],main="Pourcentage de contribution à la composante 1",col=rainbow(1))
-barplot(WK.ACP$var$contrib[,1],main="Pourcentage de contribution à la composante 1",col=rainbow(1))
-barplot(NWK.ACP$var$contrib[,1],main="Pourcentage de contribution à la composante 1",col=rainbow(1))
-
-
-
 
 
 
