@@ -1,5 +1,3 @@
-library(FactoMineR)
-
 base <- read.table("dataset/day.csv", header = TRUE, row.names = 1, sep = ",", dec = ".")
 
 # retrait de cnt (redondant)
