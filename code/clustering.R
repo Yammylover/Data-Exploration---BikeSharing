@@ -98,20 +98,6 @@ plot(dataset$registered, dataset$casual, col = couleurs[km4$cluster], pch = 19, 
      main = "Occasionnels vs Abonnés")
 par(mfrow = c(1, 1))
 
-# Projection des 4 clusters sur le plan ACP (Axes 1 et 2)
-dataset_acp <- dataset[, c(vars_5, "cluster")]
-dataset_acp[, vars_5] <- scale(dataset_acp[, vars_5])
-ACP <- PCA(dataset_acp, ncp = 5, quali.sup = 6, graph = FALSE)
-round(ACP$eig, 2) # Inertie par axe : Dim 1 (41.6 %), Dim 2 (24.3 %), Dim 4 (12.0 %)
-
-# Plan (1, 2)
-plot.PCA(ACP, choix = "ind", axes = c(1, 2), habillage = 6, label = "quali", cex = 0.8,
-         title = "Projection des 4 clusters sur l'ACP\n(Axes 1 et 2 : 66,0 %)")
-
-# Plan (1, 4)
-plot.PCA(ACP, choix = "ind", axes = c(1, 4), habillage = 6, label = "quali", cex = 0.8,
-         title = "Projection des 4 clusters sur l'ACP\n(Axes 1 et 4 : 53,6 %)")
-
 
 # 3. Analyse qualitative
 
@@ -165,7 +151,7 @@ X3 <- scale(dataset[, vars_3])
 set.seed(0)
 km4_3var <- kmeans(X3, centers = 4, nstart = 20)
 km4_3var$size
-round(km4_3var$betweenss / km4_3var$totss * 100, 1)   # R² = 71.2 %
+round(km4_3var$betweenss / km4_3var$totss * 100, 1)
 
 dataset$cluster3 <- factor(km4_3var$cluster, labels = c("Cluster 1", "Cluster 2", "Cluster 3", "Cluster 4"))
 
@@ -173,7 +159,7 @@ dataset$cluster3 <- factor(km4_3var$cluster, labels = c("Cluster 1", "Cluster 2"
 cah3 <- hclust(dist(X3, "euclidean"), "ward.D2")
 cah4_3var <- cutree(cah3, k = 4)
 tab_comp3 <- table(Kmeans = km4_3var$cluster, CAH = cah4_3var)
-round(sum(apply(tab_comp3, 1, max)) / nrow(dataset) * 100, 1)   # 83.0 %
+round(sum(apply(tab_comp3, 1, max)) / nrow(dataset) * 100, 1)
 
 # Moyennes par cluster
 m1 <- subset(dataset, cluster3 == "Cluster 1")[, vars_3]
