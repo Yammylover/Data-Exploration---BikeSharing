@@ -43,4 +43,4 @@ levels(dataset$season)=c(1,2,3,4)#1:Hiver,2:Printemps,3:Été,4:Automne
 dataset$season=as.factor(dataset$season)
 levels(dataset$season)=c("Hiver","Printemps","Été","Automne")
 
-write.csv(dataset, file = "mon_fichier.csv", row.names = FALSE)
+write.csv(dataset, file = "day.csv", row.names = FALSE)
