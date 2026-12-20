@@ -1,19 +1,4 @@
-base <- read.table("dataset/day.csv", header = TRUE, row.names = 1, sep = ",", dec = ".")
-
-# retrait de cnt (redondant)
-dataset <- base[, -15]
-
-# remise aux unités réelles
-dataset$temp<- dataset$temp * 41
-dataset$atemp<- dataset$atemp * 50
-dataset$hum <- dataset$hum * 100
-dataset$windspeed <- dataset$windspeed * 67
-
-
-dataset$season <- factor(dataset$season, levels = 1:4,labels = c("Hiver", "Printemps", "Été", "Automne"))
-dataset$yr <- factor(dataset$yr, levels = 0:1, labels = c("2011", "2012"))
-dataset$workingday <- factor(dataset$workingday, levels = 0:1, labels = c("NON", "OUI"))
-dataset$weathersit <- factor(dataset$weathersit, levels = 1:3,labels = c("Découvert", "Nuageux", "Pluie/Neige"))
+dataset<-read.table("day.csv",header=T,row.names=1,sep=',',dec='.')
 
 # on retire l'observation aberrante hum = 0 
 dataset <- subset(dataset, hum > 0)
