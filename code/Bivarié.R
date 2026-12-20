@@ -127,6 +127,18 @@ boites <- boxplot(
   medcol = "red", medlwd = 3
 )
 
+medianes <- boites$stats[3, ]
+
+text(x = seq_along(medianes), y = medianes,
+     labels = format(medianes, trim = TRUE, decimal.mark = ",", big.mark = " "),
+     pos = 3, col = "red")
+
+moyennes=vector(mode="numeric",length=4)
+moyennes[1]=mean(subset(dataset,dataset$weathersit=="Découvert")$registered)
+moyennes[2]=mean(subset(dataset,dataset$weathersit=="Nuageux")$registered)
+moyennes[3]=mean(subset(dataset,dataset$weathersit=="Précipitations légères")$registered)
+moyennes[4]=mean(subset(dataset,dataset$weathersit=="Précipitations lourdes")$registered)
+moyennes
 
 
 
