@@ -109,6 +109,23 @@ text(
   col = "red"
 ) 
 
+#boxplot abonnés / conditions météo
+
+velo <- dataset
+velo$weathersit <- factor(
+  velo$weathersit,
+  levels = c("Découvert", "Nuageux", "Précipitations légères")
+)
+par(mfrow = c(1, 1))
+boites <- boxplot(
+  registered ~ weathersit, data = velo,
+  main = "Locations des abonnés selon la météo",
+  xlab = "Conditions météo",
+  ylab = "Nombre de locations par jour",
+  names = c("Découvert", "Nuageux", "Précipitations légères"),
+  col = c("#F5BC7B", "#8EC5E8", "#A9A2D8"),
+  medcol = "red", medlwd = 3
+)
 
 
 
