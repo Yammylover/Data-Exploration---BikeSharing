@@ -1,6 +1,7 @@
+dataset<-read.table("day.csv",header=T,row.names=1,sep=',',dec='.')
 library(FactoMineR)
 #on utilisera 12 ou 14 limit, en fonction de la pertinence de comparaison avec les 2 dernieres colonnes
-limit=14
+limit=13
 pairs(dataset[,9:limit])
 
 #Centrée et réduite
@@ -131,17 +132,6 @@ A12.ACP<-PCA(A12.scaled[,9:limit],ncp=3,graph=T,axes=c(1,2,3))
 A12.ACP$eig
 barplot(A12.ACP$eig[,2],main="Pourcentage de variance par axe (ACP 2012)",col=rainbow(1))
 
-
-#Sélection d'un nombre plus restreint de variables
-#On va créer un nouveau dataset contenant : la vitesse du vent, l'humidité, la température estimée, le total d'utilisateurs
-dataset2=dataset
-dataset2[,9]=(dataset[,9]+dataset[,10])/2
-dataset2=dataset2[,-10]
-dataset2[,12]=(dataset2[,12]+dataset2[,13])
-dataset2=dataset2[,-13]
-#on a la colonne 9, qui correspond à la moyenne des temp, et la colonne 12, qui est la somme des users
-
-colnames(dataset2)=c("dteday","season","yr","mnth","holiday","weekday","workingday","weathersit","Est. Temp","hum","windspeed","user count")
 #ACP:
 limit=12
 pairs(dataset2[,9:limit])
@@ -178,13 +168,15 @@ variable=dataset$mnth
 factors=as.factor(variable)
 nbr.values=length(levels(factors))
 my_colors <- rainbow(nbr.values)
-
+plot(main="Coordonnées des individus selon les 2 premières composantes",ACP$ind$coord[,2],ACP$ind$coord[,3],col = my_colors[factors],pch = 19,xlab="Composante1",ylab="Composante2",axes=T)
 
 #création du nuage de points utilisant les coordonnées selon les 2 premières composantes de l'acp
 #les couleurs sont attribuées en fonction des valeurs du facteur décidé
-plot(main="Coordonnées des individus selon les 2 premières composantes",ACP$ind$coord[,2],ACP$ind$coord[,3],col = my_colors[factors],pch = 19,xlab="Composante1",ylab="Composante2")
+plot(main="Coordonnées des individus selon les 2 premières composantes",ACP$ind$coord[,2],ACP$ind$coord[,3],col = my_colors[factors],pch = 19,xlab="Composante1",ylab="Composante2",axes=T)
 #ajout des couleurs en fonctions 
 legend("topleft", legend = levels(factors), col = my_colors, pch = 19)
+
+
 
 #Saison
 variable=dataset$season
@@ -208,3 +200,14 @@ plot(main="Coordonnées des individus selon les 2 premières composantes",ACP$in
 
 legend("topleft", legend = levels(factors), col = my_colors, pch = 19)
 
+
+#WorkingDay
+variable=dataset$workingday
+
+factors=as.factor(variable)
+nbr.values=length(levels(factors))
+my_colors <- rainbow(nbr.values)
+
+plot(ACP$ind$coord[,2],ACP$ind$coord[,3],col = my_colors[factors],pch = 19,xlab="Composante1",ylab="Composante2")
+
+legend("topleft", legend = levels(factors), col = my_colors, pch = 19)
